@@ -13,7 +13,6 @@ class MealsPage extends StatefulWidget{
 
 class _MealsPageState extends State<MealsPage> {
 
-  // late final category = ModalRoute.of(context)!.settings.arguments as Category;
   late Category category;
   List<Meal> _meals = [];
   List<Meal> _filteredMeals = [];
@@ -75,6 +74,25 @@ class _MealsPageState extends State<MealsPage> {
             letterSpacing: 1,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.shuffle, color: Colors.white),
+            onPressed: () async {
+              final recipe = await _apiService.getRandomRecipe();
+              if (recipe != null) {
+                Navigator.pushNamed(
+                  context,
+                  '/random',
+                  arguments: recipe,
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Failed to fetch a random recipe.")),
+                );
+              }
+            },
+          ),
+        ],
       ),
       body:
       Column(

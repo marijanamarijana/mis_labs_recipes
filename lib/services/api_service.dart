@@ -70,7 +70,22 @@ class ApiService {
     } catch (e) {
       return null;
     }
+  }
 
+  Future<Recipe?> getRandomRecipe() async{
+    try{
+      final response = await http.get(
+        Uri.parse('https://www.themealdb.com/api/json/v1/1/random.php'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return Recipe.fromJson(data['meals'][0]);
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
   }
 
   }

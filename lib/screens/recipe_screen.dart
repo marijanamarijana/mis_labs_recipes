@@ -12,17 +12,12 @@ class RecipeDetailsPage extends StatefulWidget {
 }
 
 class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
-  late final Meal meal;
+  Meal? meal;
+  Recipe? _recipe;
   bool _isLoading = true;
   bool _hasLoaded = false;
-  late final Recipe _recipe;
   final ApiService _apiService = ApiService();
 
-  @override
-  void initState() {
-    super.initState();
-    // _recipe = _loadRecipe as Recipe;
-  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -35,10 +30,9 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final meal = ModalRoute.of(context)!.settings.arguments as Meal;
 
     return Scaffold(
-      backgroundColor: Colors.red.shade50,
+      backgroundColor: Colors.teal.shade50,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         flexibleSpace: Container(
@@ -49,16 +43,16 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.shade300,
+                color: Colors.grey.shade200,
                 blurRadius: 8,
-                offset: Offset(0, 3),
+                offset: Offset(0, 2),
               ),
             ],
           ),
         ),
         centerTitle: true,
         title: Text(
-          _recipe.name,
+          _recipe?.name ?? "Loading the recipe...",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w900,
@@ -68,16 +62,16 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
         ),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ?  Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
-        child: RecipeDetails(recipe: _recipe),
+        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        child: RecipeDetails(recipe: _recipe!),
       ),
     );
   }
 
   Future<void> _loadRecipe() async {
-    final recipe = await _apiService.fetchRecipe(meal.id);
+    final recipe = await _apiService.fetchRecipe(meal!.id);
     setState(() {
       _recipe = recipe!;
       _isLoading = false;

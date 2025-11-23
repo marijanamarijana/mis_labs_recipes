@@ -35,7 +35,7 @@ class Recipe{
   };
 
   static Map<String, String> _extractIngredients(Map<String, dynamic> data) {
-    final Map<String, String> result = {};
+    final Map<String, String>  result = {};
 
     for (int i = 1; i <= 20; i++) {
       String ingredient = data['strIngredient$i'];

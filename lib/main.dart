@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mis_labs_2_api/screens/home_category_screen.dart';
 import 'package:mis_labs_2_api/screens/meals_screen.dart';
+import 'package:mis_labs_2_api/screens/random_recipe_screen.dart';
 import 'package:mis_labs_2_api/screens/recipe_screen.dart';
 
 void main() {
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
         "/": (context) => const HomePage(title: 'Choose a category'),
         "/meals": (context) => const MealsPage(),
         "/recipe": (context) => const RecipeDetailsPage(),
+        "/random": (context) => const RandomRecipeDetailsPage(),
       },
     );
   }

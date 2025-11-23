@@ -38,63 +38,81 @@ class _MyHomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.teal.shade50,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          flexibleSpace: Container(
-            decoration: BoxDecoration(
-              color: Colors.teal.shade200.withAlpha(450),
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(5),
+        backgroundColor: Colors.transparent,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            color: Colors.teal.shade200.withAlpha(450),
+            borderRadius: BorderRadius.vertical(
+              bottom: Radius.circular(5),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.shade300,
+                blurRadius: 8,
+                offset: Offset(0, 3),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.shade300,
-                  blurRadius: 8,
-                  offset: Offset(0, 3),
-                ),
-              ],
-            ),
+            ],
           ),
-          centerTitle: true,
-          title:  _isSearching
-              ? TextField(
-            controller: _searchController,
-            style: TextStyle(color: Colors.white),
-            decoration: InputDecoration(
-              hintText: "Search categories...",
-              hintStyle: TextStyle(color: Colors.white70),
-              border: InputBorder.none,
-            ),
-            autofocus: true,
-            onChanged: _filterCategories,
-            onSubmitted: _filterCategories,
-          )
-              :Text(
-            widget.title,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-              letterSpacing: 1,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: Icon(Icons.search, color: Colors.white),
-              onPressed: () {
-                setState(() {
-                  if (_isSearching) {
-                    _isSearching = false;
-                    _searchQuery = '';
-                    _filteredCategories = _categories;
-                    _searchController.clear();
-                  } else {
-                    _isSearching = true;
-                  }
-                });
-              },
-            ),
-          ],
         ),
+        centerTitle: true,
+        title: _isSearching
+            ? TextField(
+          controller: _searchController,
+          style: TextStyle(color: Colors.white),
+          decoration: InputDecoration(
+            hintText: "Search categories...",
+            hintStyle: TextStyle(color: Colors.white70),
+            border: InputBorder.none,
+          ),
+          autofocus: true,
+          onChanged: _filterCategories,
+          onSubmitted: _filterCategories,
+        )
+            : Text(
+          widget.title,
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+            color: Colors.white,
+            letterSpacing: 1,
+          ),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.search, color: Colors.white),
+            onPressed: () {
+              setState(() {
+                if (_isSearching) {
+                  _isSearching = false;
+                  _searchQuery = '';
+                  _filteredCategories = _categories;
+                  _searchController.clear();
+                } else {
+                  _isSearching = true;
+                }
+              });
+            },
+          ),
+          IconButton(
+            icon: Icon(Icons.shuffle, color: Colors.white),
+            onPressed: () async {
+              final recipe = await _apiService.getRandomRecipe();
+              if (recipe != null) {
+                Navigator.pushNamed(
+                  context,
+                  '/random',
+                  arguments: recipe,
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Failed to fetch a random recipe.")),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+
       body: _isLoading
           ? Center(child: CircularProgressIndicator())
           : Column(

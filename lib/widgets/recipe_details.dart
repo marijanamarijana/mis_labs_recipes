@@ -10,16 +10,15 @@ class RecipeDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // IMAGE CARD
         Container(
-          margin: const EdgeInsets.symmetric(vertical: 12),
+          margin: EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Colors.teal.shade300.withOpacity(0.4),
+                color: Colors.teal.shade300,
                 blurRadius: 10,
-                offset: const Offset(0, 4),
+                offset: Offset(0, 4),
               ),
             ],
           ),
@@ -34,138 +33,184 @@ class RecipeDetails extends StatelessWidget {
           ),
         ),
 
-        // TITLE
+        SizedBox(height: 20),
         Text(
           recipe.name,
-          style: const TextStyle(
+          textAlign: TextAlign.center,
+          style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w900,
-            color: Colors.teal,
+            color: Colors.white,
             letterSpacing: 1,
+            shadows: [
+              Shadow(offset: Offset(-1.5, -1.5), blurRadius: 2, color: Colors.teal.shade700),
+              Shadow(offset: Offset(1.5, -1.5), blurRadius: 2, color: Colors.teal.shade700),
+              Shadow(offset: Offset(1.5, 1.5), blurRadius: 2, color: Colors.teal.shade700),
+              Shadow(offset: Offset(-1.5, 1.5), blurRadius: 2, color: Colors.teal.shade700),
+            ],
           ),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
 
-        // INGREDIENTS TITLE
+        Padding(padding: EdgeInsets.symmetric(horizontal: 12),
+        child:
         Text(
           "Ingredients",
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
             color: Colors.teal.shade700,
+            letterSpacing: 2
           ),
         ),
-        const SizedBox(height: 10),
+        ),
+        SizedBox(height: 8),
 
         Container(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.teal.shade50,
+            color: Colors.teal.withAlpha(600),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.teal.shade200, width: 2),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.teal.shade300,
-                blurRadius: 5,
-                offset: Offset(0, 3),
-              )
-            ],
+            border: Border.all(color: Colors.teal.shade600.withAlpha(850), width: 2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: recipe.ingredients.entries.map((entry) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
+              return Column(
+                children: [
+                  Row(
                   children: [
-                    Icon(Icons.circle_rounded, color: Colors.teal, size: 20),
+                    Icon(Icons.adjust, color: Colors.teal, size: 20),
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        "${entry.key}: ${entry.value}",
-                        style: const TextStyle(
+                        "${entry.value} ${entry.key}",
+                        style: TextStyle(
                           fontSize: 16,
-                          color: Colors.black87,
+                          color: Colors.teal.shade800,
+                          wordSpacing: 1,
+                          fontWeight: FontWeight.w600
+                        ))),
+                  ],
+                ),
+                  Divider(
+                      color: Colors.teal.withAlpha(850),
+                      thickness: 1
+                  ),
+              ]
+              );
+            }).toList(),
+
+          ),
+        ),
+
+        SizedBox(height: 25),
+
+        Padding(padding: EdgeInsets.symmetric(horizontal: 12),
+          child:
+          Text(
+            "Instructions",
+            style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: Colors.teal.shade700,
+                letterSpacing: 2
+            ),
+          ),
+        ),
+         SizedBox(height: 8),
+
+        Container(
+          padding: EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.teal.shade200.withAlpha(500),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.teal.shade300,
+                blurRadius: 6,
+                offset: Offset(0, 2),
+              )
+            ],
+          ),
+          child: Padding(padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Text(
+            recipe.instructions,
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.black87
+            ),
+          ),
+          )
+        ),
+
+        SizedBox(height: 25),
+
+        if (recipe.youtube.isNotEmpty)
+          Column(
+            children: [
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.teal.shade400,
+              borderRadius: BorderRadius.circular(8),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.teal.shade300,
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.video_library, color: Colors.white),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        "Watch on YouTube",
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+
+              ],
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.teal.shade200.withAlpha(120),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        recipe.youtube,
+                        maxLines: 5,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   ],
                 ),
-              );
-            }).toList(),
-          ),
-        ),
-
-        const SizedBox(height: 25),
-
-        Text(
-          "Instructions",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.teal.shade700,
-          ),
-        ),
-        const SizedBox(height: 10),
-
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.teal.shade300.withOpacity(0.2),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              )
-            ],
-          ),
-          child: Text(
-            recipe.instructions,
-            style: const TextStyle(
-              fontSize: 16,
-              height: 1.4,
-            ),
-          ),
-        ),
-
-        const SizedBox(height: 25),
-
-        if (recipe.youtube.isNotEmpty)
-          GestureDetector(
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              decoration: BoxDecoration(
-                color: Colors.teal.shade400,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.teal.shade300,
-                    blurRadius: 6,
-                    offset: Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.video_library, color: Colors.white),
-                  SizedBox(width: 8),
-                  Text(
-                    "Watch on YouTube: ",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                ],
-              ),
-            ),
-          ),
+              ],),),
+          ]),
 
         SizedBox(height: 30),
       ],
