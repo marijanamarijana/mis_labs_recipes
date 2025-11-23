@@ -1,4 +1,4 @@
-# mis_labs_2_api
+# mis_labs_recipes
 
 A new Flutter project.
 
