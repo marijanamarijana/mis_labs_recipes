@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/recipe_model.dart';
-import '../services/notification_service.dart';
 import '../widgets/recipe_details.dart';
 
 class RandomRecipeDetailsPage extends StatefulWidget {
