@@ -110,6 +110,12 @@ class _MyHomePageState extends State<HomePage> {
               }
             },
           ),
+          IconButton(
+            icon: Icon(Icons.favorite, color: Colors.redAccent),
+            onPressed: () {
+              Navigator.pushNamed(context, '/favorites');
+            },
+          ),
         ],
       ),
 
@@ -142,6 +148,7 @@ class _MyHomePageState extends State<HomePage> {
       ),
     );
   }
+
   void _loadCategoryList() async {
     final categoriesList = await _apiService.loadCategoriesList();
     setState(() {
@@ -150,6 +157,7 @@ class _MyHomePageState extends State<HomePage> {
       _isLoading = false;
     });
   }
+
   void _filterCategories(String query) {
     setState(() {
       _searchQuery = query;
@@ -157,7 +165,8 @@ class _MyHomePageState extends State<HomePage> {
         _filteredCategories = _categories;
       } else {
         _filteredCategories = _categories
-            .where((cat) => cat.name.toLowerCase().contains(query.toLowerCase()))
+            .where((cat) =>
+            cat.name.toLowerCase().contains(query.toLowerCase()))
             .toList();
       }
     });

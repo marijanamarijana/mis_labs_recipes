@@ -92,6 +92,12 @@ class _MealsPageState extends State<MealsPage> {
               }
             },
           ),
+          IconButton(
+            icon: Icon(Icons.favorite, color: Colors.redAccent),
+            onPressed: () {
+              Navigator.pushNamed(context, '/favorites');
+            },
+          ),
         ],
       ),
       body:
